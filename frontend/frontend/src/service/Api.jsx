@@ -1,24 +1,25 @@
 import axios from "axios";
 
-const Api = axios.create({
-    baseURL: import.meta.env.VITE_BASE_URL,
-    headers:{
-        "Content-Type": "application/json",
-
-    },
-
+const API = axios.create({
+  baseURL: "http://localhost:8000/api",
 });
 
-export const createUser = (data) => {
-    return Api.post("/api/create", data);
+API.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("token");
 
-};
+    if (token) {
+      config.headers.Authorization =
+        `Bearer ${token}`;
+    } else {
+      delete config.headers.Authorization;
+    }
 
-export const loginUser = (data) => {
-    return Api.post("/api/login", data);
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
+  }
+);
 
-};
-
-
-
-
+export default API;

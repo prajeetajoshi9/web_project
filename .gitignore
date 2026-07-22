@@ -1,0 +1,21 @@
+# Environment files
+.env
+**/.env
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# macOS files
+.DS_Store
+**/.DS_Store
+
+# Build files
+dist/
+**/dist/
+build/
+**/build/
+
+# Logs
+*.log
+npm-debug.log*
